@@ -1,0 +1,36 @@
+# Secrets and local data — never commit
+backend/.env
+.env
+*.db
+*.db-journal
+*.sqlite
+backend/backups/
+backend/temp_uploads/
+backend/temp_videos/
+
+# Python
+__pycache__/
+*.pyc
+backend/venv/
+venv/
+.venv/
+.pytest_cache/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated files
+*.log
+.coverage
+htmlcov/
+
+# Local model files — manage separately
+/models/
+*.onnx

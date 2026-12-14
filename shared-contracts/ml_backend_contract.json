@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MLToBackendRecognitionResult",
+  "type": "object",
+  "required": ["identity_key", "status", "match_score", "quality_status", "liveness_status", "timestamp", "model_version"],
+  "properties": {
+    "identity_key": { "type": ["string", "null"], "description": "student identity key e.g. student_023 or null if unknown/no_face" },
+    "status": { "type": "string", "enum": ["recognized", "unknown", "no_face", "spoof_suspected", "quality_rejected"] },
+    "match_score": { "type": "number", "minimum": -1, "maximum": 1, "description": "cosine similarity. Higher = more similar" },
+    "quality_status": { "type": "string", "enum": ["ACCEPTED", "REJECTED"] },
+    "quality_reason": { "type": ["string", "null"] },
+    "liveness_status": { "type": "string", "enum": ["LIVE", "SPOOF_SUSPECTED", "INCONCLUSIVE"] },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "model_version": { "type": "string" },
+    "bbox": { "type": ["array", "null"], "items": { "type": "number" }, "description": "[x,y,w,h]" },
+    "embedding_preview": { "type": ["array", "null"], "description": "never expose full embedding; truncated for debug only" }
+  }
+}

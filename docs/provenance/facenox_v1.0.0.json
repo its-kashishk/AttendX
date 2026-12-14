@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "artifact_name": "pad_model.onnx",
+  "repository": {
+    "url": "https://github.com/facenox/face-antispoof-onnx",
+    "license": "Apache-2.0",
+    "default_branch": "main",
+    "tag": "v1.0.0",
+    "tag_commit": "b3beb74c546b0bbf98bfe361c7ef0a94832509eb",
+    "main_commit_at_verification": "2f8dd93dd0fd9d120f08e83d9020719f67ffdb68",
+    "release_id": 273957939,
+    "release_name": "MiniFASNet V2 SE (98.20% Acc)",
+    "release_published_at": "2026-01-03T15:30:23Z",
+    "release_metadata_url": "https://api.github.com/repos/facenox/face-antispoof-onnx/releases/tags/v1.0.0"
+  },
+  "assets": [
+    {
+      "name": "best_model.onnx",
+      "size_bytes": 1912594,
+      "sha256": "af2381b88f38769222ed93379e12444e2a50814575de1c46170de570c55a42b6",
+      "download_url": "https://github.com/facenox/face-antispoof-onnx/releases/download/v1.0.0/best_model.onnx",
+      "used_by_attendai": true,
+      "verified_by": ["release_metadata_digest", "independent_download", "local_file_hash"]
+    },
+    {
+      "name": "best_model.pth",
+      "size_bytes": 2965272,
+      "sha256": "290ad61b0ece12a4afef5186076415b05ef07f19d9e103db89875af05e795c02",
+      "download_url": "https://github.com/facenox/face-antispoof-onnx/releases/download/v1.0.0/best_model.pth",
+      "used_by_attendai": false,
+      "verified_by": ["release_metadata_digest"]
+    },
+    {
+      "name": "best_model_quantized.onnx",
+      "size_bytes": 626197,
+      "sha256": "fde20585635cae62ed1d41796f76b6f8bc4b92cd91ec1cf0f1bc6485d2d587a9",
+      "download_url": "https://github.com/facenox/face-antispoof-onnx/releases/download/v1.0.0/best_model_quantized.onnx",
+      "used_by_attendai": false,
+      "verified_by": ["release_metadata_digest"],
+      "notes": "INT8 variant. Upstream demo.py defaults to this file; AttendAI uses the FP32 best_model.onnx instead, so this digest was not re-verified locally."
+    }
+  ],
+  "verification": {
+    "verified_at": "2026-12-14",
+    "method": "The GitHub release metadata digest, an independently downloaded copy, and the local AttendAI copy were hashed with SHA-256 and compared byte-for-byte.",
+    "upstream_asset_sha256": "af2381b88f38769222ed93379e12444e2a50814575de1c46170de570c55a42b6",
+    "independent_download_sha256": "af2381b88f38769222ed93379e12444e2a50814575de1c46170de570c55a42b6",
+    "attendai_copy_sha256": "af2381b88f38769222ed93379e12444e2a50814575de1c46170de570c55a42b6",
+    "upstream_asset_size_bytes": 1912594,
+    "independent_download_size_bytes": 1912594,
+    "attendai_copy_size_bytes": 1912594,
+    "hash_equal": true,
+    "size_equal": true,
+    "local_path": "ml_engine/checkpoints/pad_model.onnx",
+    "original_supplied_path": "C:\\Users\\Dell\\Downloads\\pad_model.onnx",
+    "original_supplied_unchanged": true
+  },
+  "upstream_inference": {
+    "source_files": {
+      "demo.py": "https://github.com/facenox/face-antispoof-onnx/blob/b3beb74c546b0bbf98bfe361c7ef0a94832509eb/demo.py",
+      "preprocess.py": "https://github.com/facenox/face-antispoof-onnx/blob/b3beb74c546b0bbf98bfe361c7ef0a94832509eb/src/inference/preprocess.py",
+      "inference.py": "https://github.com/facenox/face-antispoof-onnx/blob/b3beb74c546b0bbf98bfe361c7ef0a94832509eb/src/inference/inference.py",
+      "config.py": "https://github.com/facenox/face-antispoof-onnx/blob/b3beb74c546b0bbf98bfe361c7ef0a94832509eb/src/config.py"
+    },
+    "detector": "cv2.FaceDetectorYN (YuNet), 320x320, score 0.8, NMS 0.3, min_face_size 60, margin 5",
+    "color_order": "OpenCV frame BGR -> RGB before detection/crop",
+    "bbox_expansion_factor": 1.5,
+    "crop": "square crop of max(w,h)*1.5 around the box centre, clamped to the frame, BORDER_REFLECT_101 padding",
+    "resize": "aspect-preserving letterbox to 128x128; INTER_LANCZOS4 when ratio > 1.0 else INTER_AREA; BORDER_REFLECT_101 centre padding",
+    "normalization": "float32 / 255.0, no mean/std subtraction",
+    "layout": "HWC -> CHW, batch shape (N, 3, 128, 128)",
+    "threshold": "CLI probability threshold 0.5 converted to logit threshold log(p/(1-p)); classification is real_logit - spoof_logit >= threshold",
+    "class_mapping": {
+      "real_class_index": 0,
+      "fake_class_index": 1,
+      "spoof_categories": [[0], [1, 2, 3, 7, 8, 9]],
+      "output_kind": "raw logits",
+      "evidence": "spoof_categories maps label 0 (real) to class 0 and labels 1,2,3,7,8,9 (spoof) to class 1; process_with_logits reads raw[0] as real and raw[1] as spoof; the upstream confusion matrix [[31760,789],[493,38296]] matches 97.58% real / 98.73% spoof only with row 0 = real."
+    },
+    "reported_upstream_metrics": {
+      "overall_accuracy": 0.982,
+      "roc_auc": 0.9984,
+      "average_precision": 0.9987,
+      "validation_samples": 71338,
+      "dataset": "CelebA Spoof (as reported upstream)"
+    }
+  },
+  "limitations": [
+    "Upstream accuracy figures are the authors' CelebA Spoof validation numbers, not a local evaluation.",
+    "Architecture and byte identity do not establish performance on AttendAI cameras, lighting or attack presentations.",
+    "No consented, identity-disjoint dataset has been evaluated locally; PAD remains unvalidated and automatic attendance stays disabled.",
+    "The upstream repository advertises a 600 KB model; that is the separate INT8 quantized asset, not the 1.82 MB FP32 asset used here."
+  ]
+}

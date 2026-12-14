@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "artifact": {
+    "filename": "pad_model.onnx",
+    "sha256": "af2381b88f38769222ed93379e12444e2a50814575de1c46170de570c55a42b6",
+    "size_bytes": 1912594,
+    "source": "FaceNox v1.0.0 release asset best_model.onnx (https://github.com/facenox/face-antispoof-onnx/releases/download/v1.0.0/best_model.onnx), byte-identical to the user-supplied C:\\Users\\Dell\\Downloads\\pad_model.onnx",
+    "supplied_at": "2026-12-13",
+    "notes": "SHA-256 and size match the GitHub release digest and an independently downloaded copy. The original supplied file was not moved or altered."
+  },
+  "input": {
+    "name": "input",
+    "dtype": "float32",
+    "layout": "NCHW",
+    "shape": [1, 3, 128, 128]
+  },
+  "output": {
+    "name": "output",
+    "dtype": "float32",
+    "shape": [1, 2],
+    "kind": "logits"
+  },
+  "preprocessing": {
+    "input_size": 128,
+    "layout": "NCHW",
+    "color": "RGB",
+    "scale": 0.00392156862745098,
+    "mean": [0.0, 0.0, 0.0],
+    "std": [1.0, 1.0, 1.0],
+    "resize_mode": "LETTERBOX",
+    "interpolation": "AUTO",
+    "border": "REFLECT101",
+    "crop_expansion": 1.5,
+    "crop_square": true,
+    "verified": true,
+    "source": "facenox/face-antispoof-onnx v1.0.0 src/inference/preprocess.py and demo.py @ b3beb74c546b0bbf98bfe361c7ef0a94832509eb",
+    "parity_test": "ml_engine/tests/test_pad_upstream_parity.py",
+    "notes": "Recovered from upstream inference code, not guessed: BGR frame is converted to RGB, the detector box is expanded 1.5x around its centre, made square, reflect-padded, letterboxed to 128x128 (LANCZOS4 when enlarging, INTER_AREA otherwise), divided by 255 and transposed to NCHW. No mean/std subtraction."
+  },
+  "class_mapping": {
+    "real_class_index": 0,
+    "fake_class_index": 1,
+    "verified": true,
+    "evidence": "TrainConfig.spoof_categories=[[0],[1,2,3,7,8,9]] maps label 0 to class 0 (real) and labels 1,2,3,7,8,9 to class 1 (spoof); process_with_logits reads raw[0] as real and raw[1] as spoof; the upstream confusion matrix [[31760,789],[493,38296]] matches 97.58% real / 98.73% spoof only with row 0 = real.",
+    "notes": "Output kind is raw logits: the PyTorch head is nn.Linear(128, 2) named logits and is exported without softmax."
+  },
+  "provenance": {
+    "status": "VERIFIED",
+    "architecture_candidate": "MiniFASNet V2 SE (MultiFTNet / MiniFASNetSE, 1.8M channel configuration), PyTorch 2.8.0 export",
+    "repository": "https://github.com/facenox/face-antispoof-onnx",
+    "release": "v1.0.0",
+    "commit": "b3beb74c546b0bbf98bfe361c7ef0a94832509eb",
+    "training_dataset": "CelebA Spoof (per upstream README/docs); not independently re-evaluated here",
+    "license": "Apache-2.0",
+    "source_url": "https://github.com/facenox/face-antispoof-onnx/releases/download/v1.0.0/best_model.onnx",
+    "evidence": "docs/provenance/facenox_v1.0.0.json",
+    "notes": "Repository tag, commit, asset digest, size, Apache-2.0 licence and byte-identical hashes are recorded in the provenance evidence file."
+  },
+  "evaluation": {
+    "accepted": false,
+    "report": null,
+    "report_sha256": null,
+    "dataset": null,
+    "metrics": null,
+    "notes": "No consented, identity-disjoint presentation-attack dataset has been evaluated. APCER/BPCER/ACER are unmeasured; upstream CelebA Spoof numbers are not a local evaluation. See docs/PAD_EVALUATION.md and backend/calibration/pad_validation.example.json."
+  },
+  "deployment": {
+    "approved": false,
+    "approved_by": null,
+    "approved_at": null,
+    "valid_until": null,
+    "notes": "Deployment approval is withheld until a valid PAD validation artifact, local evaluation and institutional authorization exist."
+  }
+}

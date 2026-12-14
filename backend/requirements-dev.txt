@@ -1,0 +1,5 @@
+# Development / inspection-only dependencies.
+# Install with:  pip install -r requirements-dev.txt
+# These are NOT required to run the application.
+onnx==1.17.0          # offline graph/IR checker used by scripts/inspect_pad_model.py
+pdfplumber==0.11.4    # enables the PDF content test that otherwise skips

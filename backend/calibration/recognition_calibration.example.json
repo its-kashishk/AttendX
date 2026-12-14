@@ -1,0 +1,40 @@
+{
+  "_README": "TEMPLATE ONLY — this file is not loaded. Copy to recognition_calibration.json only after a real, consented, identity-disjoint evaluation has produced the metrics and report named here. Never invent metrics. The validator also checks the SFace version/checksum, the live threshold, the report SHA-256 and the approval window.",
+  "schema_version": 1,
+  "model": {
+    "version": "opencv-zoo-sface-2021dec-112x112-128d",
+    "sha256": "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79",
+    "embedding_dim": 128
+  },
+  "threshold": 0.42,
+  "dataset": {
+    "provenance": "Describe the consented dataset, collection protocol, sites and dates.",
+    "consent_documented": false,
+    "identity_disjoint": false,
+    "identities": 0,
+    "genuine_pairs": 0,
+    "impostor_pairs": 0
+  },
+  "criteria": {
+    "max_far": 0.01,
+    "max_frr": 0.05
+  },
+  "metrics": {
+    "far": null,
+    "frr": null,
+    "genuine_acceptance_rate": null,
+    "wrong_identity_acceptance_rate": null,
+    "roc": []
+  },
+  "evaluation_report": {
+    "path": "evaluation_report.json",
+    "sha256": null
+  },
+  "approval": {
+    "approved": false,
+    "approved_by": null,
+    "approved_at": null,
+    "valid_until": null
+  },
+  "signature": null
+}

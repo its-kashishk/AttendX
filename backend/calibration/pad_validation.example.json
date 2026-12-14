@@ -1,0 +1,87 @@
+{
+  "_README": "TEMPLATE ONLY — this file is never loaded (the live file is backend/calibration/pad_validation.json). Do not submit it. Copy it and fill every value only after a real, consented, identity-disjoint evaluation of the exact installed PAD artifact has produced a hashed report. Never invent metrics, approvals or authorization. The validator rejects missing fields, bad hashes, unverified preprocessing/class mapping, incomplete evaluation, failed per-attack criteria, insufficient counts, expired approvals, missing authorization and missing/invalid HMAC signatures.",
+  "schema_version": 1,
+  "model": {
+    "sha256": null,
+    "size_bytes": null
+  },
+  "preprocessing": {
+    "input_size": 128,
+    "layout": "NCHW",
+    "color": "RGB",
+    "scale": 0.00392156862745098,
+    "mean": [0.0, 0.0, 0.0],
+    "std": [1.0, 1.0, 1.0],
+    "resize_mode": "LETTERBOX",
+    "interpolation": "AUTO",
+    "border": "REFLECT101",
+    "crop_expansion": 1.5,
+    "crop_square": true,
+    "verified": false
+  },
+  "class_mapping": {
+    "real_class_index": 0,
+    "fake_class_index": 1,
+    "verified": false,
+    "output_kind": "logits"
+  },
+  "dataset": {
+    "provenance": "",
+    "consent_documented": false,
+    "identity_disjoint": false,
+    "identities": 0,
+    "bona_fide_samples": 0,
+    "attack_samples": 0,
+    "attack_types": [],
+    "manifest_sha256": null,
+    "scores_sha256": null
+  },
+  "threshold": {
+    "spoof_score": null,
+    "selection_method": "target_bpcer",
+    "target_bpcer": 0.01
+  },
+  "criteria": {
+    "version": null,
+    "max_apcer": 0.05,
+    "max_bpcer": 0.05,
+    "max_acer": 0.05,
+    "min_roc_auc": 0.9,
+    "max_per_attack_apcer": 0.05,
+    "min_identities": 0,
+    "min_bona_fide": 0,
+    "min_attack": 0,
+    "min_attack_types": 0
+  },
+  "evaluation": {
+    "completed": false,
+    "evaluated_at": null,
+    "samples": {
+      "bona_fide": 0,
+      "attack": 0
+    },
+    "report": {
+      "path": null,
+      "sha256": null
+    }
+  },
+  "metrics": {
+    "apcer": null,
+    "bpcer": null,
+    "acer": null,
+    "roc_auc": null,
+    "per_attack": {}
+  },
+  "approval": {
+    "approved": false,
+    "approved_by": null,
+    "approved_at": null,
+    "valid_until": null
+  },
+  "authorization": {
+    "authorized_by": null,
+    "role": null,
+    "reference": null
+  },
+  "signature": null
+}
