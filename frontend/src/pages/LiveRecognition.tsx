@@ -138,6 +138,7 @@ export default function LiveRecognition() {
           <div className="relative overflow-hidden rounded-2xl border border-cyan-400/20 bg-black">
             <video ref={cam.videoRef} className="aspect-video w-full object-contain" muted playsInline />
             <canvas ref={overlayRef} className="pointer-events-none absolute inset-0 h-full w-full" />
+            <canvas ref={cam.canvasRef} className="hidden" />
             {!cam.on && <div className="absolute inset-0 flex items-center justify-center text-sm text-slate-400">Camera is off. Start camera to run the live demo.</div>}
             <div className="absolute left-3 top-3 rounded-full border border-white/10 bg-black/50 px-3 py-1 text-xs text-slate-200">{cam.on ? 'Camera live' : 'Camera idle'} · {ready ? 'Models ready' : 'Models unavailable'}</div>
           </div>
