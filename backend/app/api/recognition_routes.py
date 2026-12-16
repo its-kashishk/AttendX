@@ -76,12 +76,31 @@ def _enrich_demo_result(result: dict, *, threshold: float, cal: dict) -> dict:
     result["threshold"] = threshold
     result["calibration"] = {k: cal.get(k) for k in
                              ("state", "valid", "reason_code", "reason", "threshold", "details")}
-    result["pad_advisory"] = _advisory_pad(result)
-    # Stable UI fields
-    primary = None
+    # Prefer face-level inference output; retain top-level fallback for older clients.
     faces = result.get("faces") or []
-    if faces:
-        primary = faces[0]
+    order = {
+        "recognized": 0,
+        "ambiguous": 1,
+        "unknown": 2,
+        "quality_rejected": 3,
+        "spoof_suspected": 4,
+        "model_error": 5,
+    }
+    primary = (
+        min(
+            faces,
+            key=lambda face: (
+                order.get(face.get("status"), 9),
+                -float(face.get("match_score") or 0.0),
+            ),
+        )
+        if faces else None
+    )
+    face_pad = (primary or {}).get("pad")
+    advisory_source = ({**result, "pad": face_pad}
+                       if isinstance(face_pad, dict) else result)
+    result["pad_advisory"] = _advisory_pad(advisory_source)
+    # Stable UI fields
     result["primary_face"] = {
         "bbox": (primary or {}).get("bbox"),
         "landmarks": (primary or {}).get("landmarks"),

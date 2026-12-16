@@ -164,8 +164,12 @@ class FacePipeline:
         liveness = self.liveness.predict(image_bgr, face["bbox"])
         base["liveness_status"] = liveness["status"]
         base["liveness_reason"] = liveness.get("reason")
-        base["pad"] = {k: v for k, v in liveness.items()
-                       if k in ("bona_fide_score", "spoof_score", "validated")}
+        pad_result = liveness.get("pad")
+        if isinstance(pad_result, dict):
+            base["pad"] = dict(pad_result)
+        else:
+            base["pad"] = {k: v for k, v in liveness.items()
+                           if k in ("bona_fide_score", "spoof_score", "validated")}
         if liveness["status"] == "SPOOF_SUSPECTED":
             return {**base, "status": "spoof_suspected", "identity_key": None, "match_score": 0.0}
 

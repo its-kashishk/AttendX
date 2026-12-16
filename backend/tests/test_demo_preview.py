@@ -141,3 +141,89 @@ def test_demo_preview_blocks_spoof_advisory(client, world, monkeypatch):
     assert "PAD_ADVISORY_NOT_REAL" in body["demo_decision"]["blocked_reasons"]
     assert "PAD_VALIDATION_GATE_BLOCKED" in body["demo_decision"]["blocked_reasons"]
     assert body["demo_decision"]["preview_eligible"] is False
+
+
+def test_demo_preview_prefers_primary_face_pad_scores(client, world, monkeypatch):
+    from app.api import recognition_routes
+
+    demo_preview.reset()
+
+    class FakePipeline:
+        is_ready = True
+
+        def load_gallery(self, db):
+            return {}
+
+        def process_base64(self, image, gallery, threshold=None):
+            return {
+                "status": "recognized",
+                "quality_status": "ACCEPTED",
+                "liveness_status": "PAD_UNVALIDATED",
+                "match_score": 0.91,
+                "identity_key": f"student_{world['students']['A1'].id}",
+                "face_count": 2,
+                "faces": [
+                    {
+                        "status": "unknown",
+                        "match_score": 0.0,
+                        "bbox": [1, 1, 20, 20],
+                        "landmarks": [],
+                        "quality_status": "ACCEPTED",
+                        "pad": {
+                            "status": "PAD_SCORE_UNVALIDATED",
+                            "bona_fide_score": 0.01,
+                            "spoof_score": 0.99,
+                            "validated": False,
+                            "evaluation_accepted": False,
+                            "deployment_approved": False,
+                            "message": "First face advisory.",
+                        },
+                    },
+                    {
+                        "status": "recognized",
+                        "match_score": 0.91,
+                        "bbox": [10, 10, 60, 60],
+                        "landmarks": [],
+                        "quality_status": "ACCEPTED",
+                        "pad": {
+                            "status": "PAD_SCORE_UNVALIDATED",
+                            "bona_fide_score": 0.997,
+                            "spoof_score": 0.003,
+                            "raw_output": [2.1, -2.1],
+                            "output_kind": "logits",
+                            "validated": False,
+                            "evaluation_accepted": False,
+                            "deployment_approved": False,
+                            "message": "Face-level advisory inference.",
+                        },
+                    },
+                ],
+                "match": {"status": "recognized", "threshold": 0.42, "candidates": []},
+                "pad": {"validated": False, "state": "configured_unvalidated"},
+            }
+
+    monkeypatch.setattr(
+        recognition_routes, "require_genuine_model", lambda: FakePipeline()
+    )
+
+    response = client.post(
+        "/api/recognition/demo-preview",
+        json={"image": _frame_b64()},
+        headers=world["h"]["f1"],
+    )
+
+    assert response.status_code == 200, response.text
+    body = response.json()
+
+    assert body["pad_advisory"]["status"] == "PAD_SCORE_UNVALIDATED"
+    assert body["pad_advisory"]["bona_fide_score"] == 0.997
+    assert body["pad_advisory"]["spoof_score"] == 0.003
+    assert body["pad_advisory"]["validated"] is False
+
+    decision = body["demo_decision"]
+    assert decision["preview_eligible"] is False
+    assert decision["pad_validated"] is False
+    assert "PAD_VALIDATION_GATE_BLOCKED" in decision["blocked_reasons"]
+    assert body["attendance"]["created"] is False
+    assert body["attendance"]["demo_only"] is True
+    assert body["primary_face"]["bbox"] == [10, 10, 60, 60]
