@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AttendanceAPI, SessionAPI, errMsg } from '../services/api'
-import { Button, Card, Empty, Field, Input, NoticeBox, Notice, PageTitle, Select, StatusBadge, Table } from '../components/ui'
+import { Button, Card, Empty, Field, Input, NoticeBox, Notice, PageTitle, Select, StatusBadge, Table, SectionHeading } from '../components/ui'
 
 export default function Correction() {
   const [sessions, setSessions] = useState<any[]>([])
@@ -21,10 +21,10 @@ export default function Correction() {
   return <>
     <PageTitle title="Attendance Corrections" subtitle="Only the session owner or an administrator can correct a record. Every change needs a reason and is audited." />
     <NoticeBox notice={notice} onClose={() => setNotice(null)} />
-    <Card><div className="flex flex-wrap gap-3 items-end">
+    <Card><SectionHeading eyebrow="Correction setup" title="Select a record set" description="Every correction requires a reason and is audited." /><div className="flex flex-wrap items-end gap-4">
       <Field label="Session"><Select value={sid} onChange={e => setSid(e.target.value ? Number(e.target.value) : '')}><option value="">Choose…</option>{sessions.map(s => <option key={s.id} value={s.id}>#{s.id} {s.course_code} {s.section_label} ({s.status})</option>)}</Select></Field>
       <Field label="Reason for correction" className="flex-1 min-w-64"><Input value={reason} onChange={e => setReason(e.target.value)} placeholder="e.g. student present but not recognized" /></Field></div></Card>
-    {sid !== '' && <Card><Table head={['Student', 'Status', 'Source', 'Marked at', '']}>
+    {sid !== '' && <Card><SectionHeading eyebrow="Attendance" title="Session records" description="Choose an existing record to correct." /><Table head={['Student', 'Status', 'Source', 'Marked at', '']}>
       {rows.map(r => <tr key={r.id}><td><span className="font-mono">{r.college_id}</span> {r.student_name}</td><td><StatusBadge value={r.status} /></td><td>{r.source}</td><td>{r.marked_at}</td>
         <td><Button variant="secondary" onClick={() => flip(r)}>Change to {r.status === 'present' ? 'absent' : 'present'}</Button></td></tr>)}
       {rows.length === 0 && <Empty cols={5}>No records in this session.</Empty>}</Table></Card>}

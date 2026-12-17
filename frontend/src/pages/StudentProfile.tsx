@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { StudentAPI, errMsg } from '../services/api'
-import { Button, Card, Empty, Field, Input, NoticeBox, Notice, PageTitle, StatusBadge, Table, dt, pct } from '../components/ui'
+import { Button, Card, Empty, Field, Input, NoticeBox, Notice, PageTitle, StatusBadge, Table, dt, pct, SectionHeading } from '../components/ui'
 
 export default function StudentProfile() {
   const { id } = useParams()
@@ -35,16 +35,16 @@ export default function StudentProfile() {
     <NoticeBox notice={notice} onClose={() => setNotice(null)} />
     {edit && <Card><div className="grid md:grid-cols-5 gap-3 items-end">
       {['full_name', 'branch', 'semester', 'section', 'email'].map(k => <Field key={k} label={k.replace('_', ' ')}><Input value={edit[k]} onChange={e => setEdit({ ...edit, [k]: e.target.value })} /></Field>)}
-      <div className="flex gap-2"><Button onClick={save}>Save</Button><Button variant="ghost" onClick={() => setEdit(null)}>Cancel</Button></div></div></Card>}
+      <div className="flex flex-wrap gap-2"><Button onClick={save}>Save</Button><Button variant="ghost" onClick={() => setEdit(null)}>Cancel</Button></div></div></Card>}
     <div className="grid md:grid-cols-3 gap-4">
       <Card><div className="text-xs text-slate-500">Status</div><StatusBadge value={s.enrollment_status} /></Card>
-      <Card><div className="text-xs text-slate-500">Attendance</div><div className="text-2xl font-bold">{att ? pct(att.summary.percentage) : '…'}</div>
+      <Card><div className="text-xs text-slate-500">Attendance</div><div className="text-2xl font-semibold tracking-tight">{att ? pct(att.summary.percentage) : '…'}</div>
         {att && <div className="text-xs text-slate-500">{att.summary.attended_sessions}/{att.summary.eligible_sessions} completed sessions</div>}</Card>
       <Card><div className="text-xs text-slate-500">Face enrollment</div><div className="font-semibold">{enr?.face_enrolled ? `${enr.templates} template(s)` : 'Not enrolled'}</div>
         {enr?.model_versions?.length > 0 && <div className="text-xs text-slate-500">Model: {enr.model_versions.join(', ')}</div>}
         {isAdmin && enr?.templates > 0 && <Button variant="danger" className="mt-2" onClick={deleteBio}>Delete face data</Button>}</Card>
     </div>
-    <Card><div className="font-semibold mb-3">Attendance history</div>
+    <Card><SectionHeading eyebrow="Student record" title="Attendance history" description="Session records available for this student." />
       <Table head={['Session', 'Course', 'Status', 'Source', 'Recorded']}>
         {att?.records.map((r: any) => <tr key={r.id}><td>{dt(r.session_start)}</td><td>{r.course_code}</td><td><StatusBadge value={r.status} /></td><td>{r.source}</td><td>{dt(r.timestamp)}</td></tr>)}
         {att && att.records.length === 0 && <Empty cols={5}>No attendance records.</Empty>}

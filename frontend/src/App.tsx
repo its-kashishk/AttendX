@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+import { Menu, LogOut } from 'lucide-react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './contexts/AuthContext'
 import Sidebar from './components/Sidebar'
@@ -28,7 +30,7 @@ import { useLocation } from 'react-router-dom'
 
 function Protected({children}:{children:React.ReactNode}){
   const {user, loading} = useAuth()
-  if(loading) return <div className="p-10">Loading...</div>
+  if(loading) return <div role="status" className="flex min-h-screen items-center justify-center text-sm font-medium text-slate-600">Loading AttendX…</div>
   if(!user) return <Navigate to="/login" replace/>
   return <>{children}</>
 }
@@ -45,18 +47,26 @@ function RoleGate({children}:{children:React.ReactNode}){
 
 function Layout(){
   const {user, logout} = useAuth()
+  const { pathname } = useLocation()
+  const currentPage = NAV.find(item => item.to === '/' + (pathname.split('/')[1] || ''))?.label || (pathname === '/' ? 'Dashboard' : 'Workspace')
+  const [menuOpen, setMenuOpen] = useState(false)
+  useEffect(() => {
+    if (!menuOpen) return
+    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false) }
+    window.addEventListener('keydown', close)
+    return () => window.removeEventListener('keydown', close)
+  }, [menuOpen])
   return (
-    <div className="flex min-h-screen">
-      <Sidebar/>
-      <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-14 bg-white border-b flex items-center justify-between px-6 sticky top-0 z-10">
-          <div className="font-semibold text-slate-800">Attendance Management</div>
-          <div className="flex items-center gap-3 text-sm">
-            <span className="text-slate-600">{user?.full_name} • {user?.role}</span>
-            <button onClick={()=>{logout()}} className="px-3 py-1 rounded bg-slate-900 text-white text-xs">Logout</button>
+    <div className="attendx-shell flex min-h-screen bg-white lg:min-h-screen lg:overflow-hidden">
+      <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)}/>
+      <div className="flex min-w-0 flex-1 flex-col bg-[#f1eff9] lg:overflow-y-auto">
+        <header className="sticky top-0 z-20 flex h-[72px] items-center justify-between gap-3 border-b border-[#e6e2f2] bg-[#f9f8fd]/95 px-4 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-3"><button id="navigation-toggle" type="button" aria-label="Open navigation" aria-controls="main-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)} className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"><Menu size={20}/></button><img src="/attendx-logo.jpeg" alt="" className="h-8 w-8 shrink-0 object-contain" aria-hidden="true"/><div className="min-w-0 truncate text-sm font-semibold text-[#1F2937]"><span className="hidden font-medium text-[#8b829c] sm:inline">Workspace <span className="mx-2 text-[#c4bbd4]">/</span></span>{currentPage}</div></div>
+          <div className="flex min-w-0 items-center gap-3 text-sm"><span aria-hidden="true" className="hidden h-9 w-9 items-center justify-center rounded-full border border-[#e9e0f7] bg-[#f5f1fb] text-xs font-semibold text-[#6032a5] sm:flex">{user?.full_name?.slice(0,1)?.toUpperCase()}</span><div className="hidden min-w-0 text-right sm:block"><div className="truncate font-medium text-slate-700">{user?.full_name}</div><div className="text-xs capitalize text-slate-500">{user?.role}</div></div>
+            <button onClick={()=>{logout()}} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#e5e0eb] bg-white px-3 text-xs font-medium text-[#625970] transition-colors hover:border-[#d0c4de] hover:bg-[#faf8fc]"><LogOut size={15} aria-hidden="true"/> Logout</button>
           </div>
         </header>
-        <main className="p-6 max-w-7xl mx-auto w-full space-y-6">
+        <main className="w-full max-w-[1440px] mx-auto space-y-5 p-4 sm:p-6 lg:p-8">
           <RoleGate><Routes>
             <Route path="/" element={<Dashboard/>} />
             <Route path="/students" element={<Students/>} />

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { UnknownFaceAPI, errMsg } from '../services/api'
-import { Badge, Button, Card, Empty, Field, NoticeBox, Notice, PageTitle, Select, Table, dt } from '../components/ui'
+import { Badge, Button, Card, Empty, Field, NoticeBox, Notice, PageTitle, Select, Table, dt, SectionHeading } from '../components/ui'
 import { useAuth } from '../contexts/AuthContext'
 
 /**
@@ -36,11 +36,12 @@ export default function UnknownFaces() {
     <PageTitle title="Unknown Faces" subtitle="Faces that did not match an enrolled student during a class session. Metadata only: no images or biometric templates are stored." />
     <NoticeBox notice={notice} onClose={() => setNotice(null)} />
     <div className="grid sm:grid-cols-3 gap-4">
-      <Card><div className="text-xs text-slate-500">Total events</div><div className="text-2xl font-bold mt-1">{stats?.total ?? '—'}</div></Card>
-      <Card><div className="text-xs text-slate-500">Last 24 hours</div><div className="text-2xl font-bold mt-1">{stats?.last_24h ?? '—'}</div></Card>
-      <Card><div className="text-xs text-slate-500">Retention</div><div className="text-2xl font-bold mt-1">{stats?.retention_days ?? '—'} days</div><div className="text-xs text-slate-400 mt-1">Images stored: no</div></Card>
+      <Card><div className="text-xs text-slate-500">Total events</div><div className="text-2xl font-semibold tracking-tight mt-1">{stats?.total ?? '—'}</div></Card>
+      <Card><div className="text-xs text-slate-500">Last 24 hours</div><div className="text-2xl font-semibold tracking-tight mt-1">{stats?.last_24h ?? '—'}</div></Card>
+      <Card><div className="text-xs text-slate-500">Retention</div><div className="text-2xl font-semibold tracking-tight mt-1">{stats?.retention_days ?? '—'} days</div><div className="text-xs text-slate-400 mt-1">Images stored: no</div></Card>
     </div>
     <Card>
+      <SectionHeading eyebrow="Event review" title="Unknown-face events" description="Review metadata; images and templates are not stored." />
       <div className="flex flex-wrap gap-3 items-end mb-4">
         <Field label="Status"><Select value={status} onChange={e => setStatus(e.target.value)}>
           <option value="">All</option><option value="unknown">Unknown</option><option value="ambiguous">Ambiguous</option>

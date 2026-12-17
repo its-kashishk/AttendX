@@ -36,7 +36,7 @@ export default function Sessions() {
   return <>
     <PageTitle title="Sessions" subtitle="Scheduled → Active → Completed. Completed or cancelled sessions cannot be restarted." />
     <NoticeBox notice={notice} onClose={() => setNotice(null)} />
-    <Card><div className="font-semibold mb-3">Schedule a session</div>
+    <Card><div className="mb-5 border-b border-[#f0edf4] pb-4"><div className="text-base font-semibold tracking-tight text-[#282136]">Schedule a session</div><p className="mt-1 text-xs leading-5 text-[#787282]">Choose an assigned class and configure its attendance session.</p></div>
       {assignments.length === 0 ? <div className="text-sm text-slate-500">{user?.role === 'admin' ? 'Create a faculty assignment in Administration first.' : 'You are not assigned to any course/section yet. Ask an administrator.'}</div> :
         <form onSubmit={create} className="grid md:grid-cols-4 gap-3 items-end">
           <Field label="Class" className="md:col-span-2"><Select required className="w-full" value={form.assignment} onChange={e => setForm({ ...form, assignment: e.target.value })}>
@@ -53,6 +53,7 @@ export default function Sessions() {
       {form.mode === 'cctv' && <p className="text-xs text-amber-700 mt-2">The 2-of-4 checkpoint rule is a prototype policy pending institutional approval.</p>}
     </Card>
     <Card>
+      <div className="mb-5 border-b border-[#f0edf4] pb-4"><h2 className="text-base font-semibold tracking-tight text-[#282136]">Session records</h2><p className="mt-1 text-xs leading-5 text-[#787282]">View and manage sessions available to your account.</p></div>
       <div className="flex gap-3 items-end mb-3"><Field label="Status"><Select value={status} onChange={e => setStatus(e.target.value)}><option value="">All</option>{['scheduled', 'active', 'completed', 'cancelled'].map(s => <option key={s}>{s}</option>)}</Select></Field></div>
       <Table head={['#', 'Course', 'Section', 'Planned start', 'Mode', 'Status', 'Actions']}>
         {list.map(s => <tr key={s.id}><td>{s.id}</td><td>{s.course_code}</td><td>{s.section_label}</td><td>{dt(s.start_time)}</td><td>{s.attendance_mode}</td>

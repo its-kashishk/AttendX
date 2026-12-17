@@ -62,7 +62,7 @@ export default function Enrollment() {
     <PageTitle title="Face Enrollment" subtitle={`Capture ${MIN}–${MAX} varied, well-lit, frontal images. Each capture is validated separately; at least ${MIN} must pass. Only consented students should be enrolled.`} />
     <ModelBanner onStatus={setReady} />
     <NoticeBox notice={notice || (cam.error ? { kind: 'error', text: cam.error } : null)} onClose={() => setNotice(null)} />
-    <Card><div className="flex flex-wrap gap-3 items-end">
+    <Card><div className="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-[#f0edf4] pb-4"><div><div className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#94879e]">Enrollment setup</div><h2 className="mt-1 text-base font-semibold tracking-tight text-[#282136]">Prepare your capture</h2><p className="mt-1 text-xs text-[#817988]">Choose a student and camera before capturing images.</p></div><span className="rounded-md bg-[#f5f1fa] px-2.5 py-1.5 text-xs font-medium text-[#725592]">{images.length} / {MAX} captured</span></div><div className="flex flex-wrap items-end gap-4">
       <Field label="Student"><Select value={selected} onChange={e => setSelected(e.target.value ? Number(e.target.value) : '')}><option value="">Choose…</option>
         {students.map(s => <option key={s.id} value={s.id}>{s.college_id} — {s.full_name}{s.face_enrolled ? ' (enrolled)' : ''}</option>)}</Select></Field>
       <Field label="Camera"><Select value={cam.deviceId} onChange={e => cam.setDeviceId(e.target.value)}><option value="">Default camera</option>
@@ -71,10 +71,10 @@ export default function Enrollment() {
       <Button variant="secondary" onClick={capture} disabled={!cam.on || images.length >= MAX}>Capture</Button>
     </div></Card>
     <div className="grid lg:grid-cols-2 gap-6">
-      <Card><video ref={cam.videoRef} className="w-full bg-black rounded-lg aspect-video" muted playsInline /><canvas ref={cam.canvasRef} className="hidden" /></Card>
+      <Card><div className="mb-4 flex items-center justify-between gap-3"><div><h2 className="text-base font-semibold tracking-tight text-[#282136]">Camera preview</h2><p className="mt-1 text-xs text-[#787282]">Capture clear images with one face in view.</p></div><span className="rounded-md bg-[#f4f1fa] px-2.5 py-1 text-xs font-medium text-[#665a77]">{cam.on ? 'Camera on' : 'Camera off'}</span></div><video ref={cam.videoRef} className="aspect-video w-full rounded-xl bg-[#111827] object-contain" muted playsInline /><canvas ref={cam.canvasRef} className="hidden" /></Card>
       <Card>
-        <div className="font-semibold mb-2">Captured ({images.length}/{MAX})</div>
-        {images.length === 0 ? <div className="py-10 text-center text-slate-400 text-sm">No captures yet.</div> :
+        <div className="flex flex-wrap items-center justify-between gap-3"><div><div className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#94879e]">Capture progress</div><h2 className="mt-1 text-base font-semibold tracking-tight text-[#282136]">Captured images</h2><p className="mt-1 text-xs text-[#817988]">At least {MIN} accepted images are required for enrollment.</p></div><span className="text-sm font-semibold tabular-nums text-[#60448a]">{images.length} / {MAX}</span></div><div role="progressbar" aria-label="Images captured" aria-valuenow={images.length} aria-valuemin={0} aria-valuemax={MAX} className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#eeeaf3]"><div className="h-full rounded-full bg-[#7855ae] transition-[width]" style={{width:`${images.length / MAX * 100}%`}} /></div>
+        {images.length === 0 ? <div className="my-4 rounded-lg border border-dashed border-[#e6dfee] bg-[#fbf9fc] px-4 py-8 text-center"><div className="text-sm font-medium text-[#62566d]">No captures yet</div><p className="mt-1 text-xs text-[#8a808f]">Start your camera, then capture varied, well-lit images.</p></div> :
           <div className="grid grid-cols-3 gap-2">{images.map((b, i) => {
             const res = results.find(r => r.image === i + 1)
             return <div key={i} className="relative">
@@ -88,7 +88,7 @@ export default function Enrollment() {
       </Card>
     </div>
     {results.length > 0 && <Card>
-      <div className="font-semibold mb-2">Per-image result</div>
+      <div className="mb-3 text-base font-semibold tracking-tight text-slate-900">Per-image result</div>
       <ul className="divide-y text-sm">
         {results.map(r => <li key={r.image} className="py-2 flex flex-wrap items-start gap-2">
           <Badge color={r.status === 'accepted' ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}>Image {r.image}: {r.status}</Badge>
