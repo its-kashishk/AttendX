@@ -12,6 +12,46 @@ College minor project. A local, Windows-first attendance platform: FastAPI + SQL
 - **ESP32-CAM/CCTV hardware is not present here.** The provider adapters and probe endpoint are implemented and tested with a mock source; real cameras must be verified on site.
 - Templates created by the old fallback model are ignored. Re-enroll those students after upgrading.
 
+## Prototype screenshots
+
+The following screenshots show the working prototype's sign-in, workspace, student, enrollment, attendance-review, analytics, and camera-demo screens.
+
+### Sign-in and workspace dashboard
+
+![AttendX sign-in screen](assets/screenshots/sign-in.png)
+
+*AttendX sign-in screen for accessing the attendance workspace.*
+
+![AttendX admin dashboard](assets/screenshots/dashboard.png)
+
+*Workspace dashboard showing an attendance overview and navigation.*
+
+### Student directory and face enrollment
+
+![AttendX student directory](assets/screenshots/student-directory.png)
+
+*Student directory with search and filters, record summaries, and enrollment status.*
+
+![AttendX face enrollment screen](assets/screenshots/face-enrollment.png)
+
+*Face-enrollment screen with camera preview, captured images, and per-image acceptance feedback.*
+
+### Attendance review and analytics
+
+![AttendX low-attendance report](assets/screenshots/low-attendance.png)
+
+*Low-attendance results with threshold, course, and section filters.*
+
+![AttendX attendance analytics](assets/screenshots/analytics.png)
+
+*Attendance analytics showing daily trends, student distribution, and section averages.*
+
+### Live PAD demo
+
+![AttendX live camera and PAD advisory screen](assets/screenshots/live-pad-demo.png)
+
+*Live camera preview with identity-match and PAD advisory information alongside the attendance decision state.*
+
 ## Quick start (Windows)
 
 1. Install Python 3.10–3.12 and Node.js 18+.
